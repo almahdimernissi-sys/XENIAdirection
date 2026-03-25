@@ -1,0 +1,1392 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Palma — Direction</title>
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Palma DG">
+<meta name="theme-color" content="#1A1A2E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --ink:     #0F0F1A;
+  --ink2:    #2A2A3D;
+  --ink3:    #5A5A72;
+  --mist:    #F4F3F0;
+  --bone:    #EAE8E3;
+  --sand:    #D9D5CC;
+  --gold:    #C8A84B;
+  --gold2:   #E8C96A;
+  --gold-bg: #FBF6E9;
+  --teal:    #1A4A4A;
+  --teal2:   #2D7070;
+  --teal-bg: #EBF5F5;
+  --red:     #C0392B;
+  --red-bg:  #FDF0EE;
+  --amber:   #B5640A;
+  --amber-bg:#FEF4E6;
+  --white:   #FFFFFF;
+  --r-sm:    8px;
+  --r-md:    14px;
+  --r-lg:    20px;
+  --r-xl:    28px;
+  --f-display: 'Playfair Display', Georgia, serif;
+  --f-body:    'DM Sans', system-ui, sans-serif;
+  --f-mono:    'DM Mono', monospace;
+}
+
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+
+body{
+  font-family:var(--f-body);
+  background:var(--ink);
+  color:var(--ink);
+  min-height:100vh;
+  overflow-x:hidden;
+}
+
+/* ── SCREENS ── */
+.screen{display:none;flex-direction:column;min-height:100vh}
+.screen.active{display:flex}
+
+/* ── HEADER ── */
+.app-header{
+  background:var(--ink);
+  padding:14px 18px 12px;
+  display:flex;align-items:center;gap:12px;
+  position:sticky;top:0;z-index:20;
+}
+.logo-mark{
+  width:38px;height:38px;
+  background:linear-gradient(135deg,var(--gold),var(--gold2));
+  border-radius:10px;
+  display:flex;align-items:center;justify-content:center;
+  font-family:var(--f-display);font-size:16px;font-weight:700;
+  color:var(--ink);flex-shrink:0;letter-spacing:-1px;
+}
+.header-text{flex:1}
+.header-title{font-size:15px;font-weight:600;color:var(--white);letter-spacing:-0.2px}
+.header-sub{font-size:11px;color:rgba(255,255,255,0.45);font-family:var(--f-mono);margin-top:1px}
+.back-btn{
+  width:36px;height:36px;
+  background:rgba(255,255,255,0.08);
+  border:1px solid rgba(255,255,255,0.1);
+  border-radius:9px;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;
+  color:rgba(255,255,255,0.7);font-size:17px;
+  transition:background .15s;
+}
+.back-btn:active{background:rgba(255,255,255,0.15)}
+.badge-live{
+  font-size:10px;font-weight:600;
+  background:var(--gold);color:var(--ink);
+  padding:3px 8px;border-radius:20px;
+  font-family:var(--f-mono);letter-spacing:.3px;
+}
+
+/* ── CONTENT ── */
+.content{
+  background:var(--mist);
+  border-radius:var(--r-xl) var(--r-xl) 0 0;
+  flex:1;padding:22px 18px 48px;
+  overflow-y:auto;
+}
+
+/* ── HOME ── */
+.home-hero{
+  background:var(--ink);
+  border-radius:var(--r-lg);
+  padding:20px;margin-bottom:20px;
+  position:relative;overflow:hidden;
+}
+.home-hero::before{
+  content:'';position:absolute;top:-30px;right:-30px;
+  width:120px;height:120px;
+  background:radial-gradient(circle,rgba(200,168,75,.25),transparent 70%);
+}
+.hero-eyebrow{font-size:10px;font-weight:600;letter-spacing:1px;color:var(--gold);text-transform:uppercase;margin-bottom:6px}
+.hero-name{font-family:var(--f-display);font-size:24px;color:var(--white);line-height:1.15;margin-bottom:3px}
+.hero-date{font-size:12px;color:rgba(255,255,255,0.4);font-family:var(--f-mono)}
+
+.kpi-strip{
+  display:grid;grid-template-columns:repeat(3,1fr);
+  gap:10px;margin-bottom:20px;
+}
+.kpi-card{
+  background:var(--white);
+  border-radius:var(--r-md);
+  padding:14px 12px;
+  border:1px solid var(--bone);
+}
+.kpi-val{font-family:var(--f-mono);font-size:20px;font-weight:500;color:var(--ink);line-height:1}
+.kpi-lbl{font-size:10px;color:var(--ink3);margin-top:4px;line-height:1.3}
+.kpi-card.warn .kpi-val{color:var(--amber)}
+.kpi-card.alert .kpi-val{color:var(--red)}
+
+.sec-title{
+  font-size:11px;font-weight:600;letter-spacing:.8px;
+  text-transform:uppercase;color:var(--ink3);
+  margin-bottom:12px;margin-top:4px;
+}
+
+/* ── FORM CARDS GRID ── */
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:22px}
+.form-card{
+  background:var(--white);
+  border:1px solid var(--bone);
+  border-radius:var(--r-md);
+  padding:16px 14px;
+  cursor:pointer;transition:all .15s;
+  -webkit-user-select:none;user-select:none;
+  position:relative;overflow:hidden;
+}
+.form-card:active{transform:scale(.97);border-color:var(--gold)}
+.card-icon{font-size:24px;display:block;margin-bottom:8px;line-height:1}
+.card-title{font-size:13px;font-weight:600;color:var(--ink);line-height:1.3;margin-bottom:2px}
+.card-sub{font-size:11px;color:var(--ink3)}
+.form-card.full{grid-column:span 2;display:flex;align-items:center;gap:14px;padding:17px 18px}
+.form-card.full .card-icon{margin:0;font-size:28px}
+.form-card.full::after{content:'→';position:absolute;right:18px;font-size:18px;color:var(--gold)}
+.form-card.gold{background:var(--ink);border-color:var(--ink)}
+.form-card.gold .card-title{color:var(--white)}
+.form-card.gold .card-sub{color:rgba(255,255,255,.5)}
+.form-card.urgent{border-color:var(--red-bg)}
+
+/* ── USER SELECT ── */
+.user-select-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-bottom:22px}
+.user-card{
+  padding:13px 10px;background:var(--white);
+  border:1.5px solid var(--bone);
+  border-radius:var(--r-md);
+  cursor:pointer;transition:all .15s;
+  text-align:center;-webkit-user-select:none;user-select:none;
+}
+.user-card:active{transform:scale(.97)}
+.user-card.active-user{background:var(--gold-bg);border-color:var(--gold)}
+.u-avatar{
+  width:40px;height:40px;border-radius:50%;
+  margin:0 auto 7px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:14px;font-weight:600;color:var(--white);
+}
+.u-name{font-size:12px;font-weight:600;color:var(--ink)}
+.u-role{font-size:10px;color:var(--ink3);margin-top:1px;line-height:1.3}
+
+/* ── FORMS ── */
+.form-header{margin-bottom:20px}
+.form-display-title{font-family:var(--f-display);font-size:22px;color:var(--ink);line-height:1.2;margin-bottom:3px}
+.form-sub{font-size:13px;color:var(--teal2)}
+
+.progress-dots{display:flex;gap:5px;margin-bottom:18px}
+.pdot{height:4px;border-radius:2px;flex:1;background:var(--bone);transition:background .3s}
+.pdot.done{background:var(--gold)}
+
+.field-group{margin-bottom:18px}
+.field-label{
+  font-size:13px;font-weight:600;color:var(--ink2);
+  margin-bottom:7px;display:flex;align-items:center;gap:6px;
+}
+.field-label .lnum{
+  font-size:10px;font-weight:600;background:var(--gold);color:var(--ink);
+  width:18px;height:18px;border-radius:50%;
+  display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;
+}
+.field-input{
+  width:100%;padding:12px 14px;
+  border:1.5px solid var(--bone);
+  border-radius:var(--r-md);
+  font-family:var(--f-body);font-size:15px;color:var(--ink);
+  background:var(--white);transition:border-color .15s;
+  -webkit-appearance:none;
+}
+.field-input:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 3px rgba(200,168,75,.12)}
+.field-select{cursor:pointer}
+.field-textarea{min-height:90px;resize:vertical;line-height:1.5}
+.field-mono{font-family:var(--f-mono)}
+.field-input.small{padding:10px 12px;font-size:14px}
+
+/* Pills */
+.pills{display:flex;flex-wrap:wrap;gap:7px}
+.pill{
+  padding:8px 14px;
+  border:1.5px solid var(--bone);
+  border-radius:100px;
+  font-size:12px;color:var(--ink2);
+  background:var(--white);cursor:pointer;
+  transition:all .15s;-webkit-user-select:none;user-select:none;
+}
+.pill:active{transform:scale(.97)}
+.pill.sel{background:var(--ink);border-color:var(--ink);color:var(--white)}
+.pill.sel-gold{background:var(--gold);border-color:var(--gold);color:var(--ink)}
+.pill.sel-red{background:var(--red);border-color:var(--red);color:var(--white)}
+.pill.sel-amber{background:var(--amber);border-color:var(--amber);color:var(--white)}
+
+/* Check items */
+.check-item{
+  display:flex;align-items:center;gap:11px;
+  padding:12px 13px;
+  background:var(--white);border:1.5px solid var(--bone);
+  border-radius:var(--r-md);margin-bottom:7px;
+  cursor:pointer;transition:all .15s;-webkit-user-select:none;user-select:none;
+}
+.check-item:active{background:var(--gold-bg)}
+.check-item.checked{background:var(--gold-bg);border-color:var(--gold)}
+.check-box{
+  width:21px;height:21px;border:2px solid var(--sand);
+  border-radius:6px;flex-shrink:0;
+  display:flex;align-items:center;justify-content:center;
+  font-size:12px;transition:all .15s;
+}
+.check-item.checked .check-box{background:var(--gold);border-color:var(--gold);color:var(--ink)}
+.check-fr{font-size:14px;color:var(--ink);line-height:1.3}
+.check-note{font-size:11px;color:var(--ink3);margin-top:1px}
+
+/* Range */
+.range-wrap{display:flex;align-items:center;gap:10px}
+.field-range{
+  flex:1;-webkit-appearance:none;
+  height:5px;border-radius:3px;
+  background:var(--bone);outline:none;
+}
+.field-range::-webkit-slider-thumb{
+  -webkit-appearance:none;width:22px;height:22px;
+  border-radius:50%;background:var(--gold);
+  cursor:pointer;border:3px solid var(--white);
+  box-shadow:0 1px 4px rgba(0,0,0,.2);
+}
+.range-val{font-family:var(--f-mono);font-size:14px;font-weight:500;color:var(--ink2);min-width:44px;text-align:right}
+
+/* Alert */
+.alert{
+  padding:12px 14px;border-radius:var(--r-md);
+  font-size:13px;line-height:1.5;margin-bottom:15px;
+  display:flex;gap:9px;align-items:flex-start;
+}
+.alert.info{background:var(--teal-bg);color:var(--teal)}
+.alert.warn{background:var(--amber-bg);color:var(--amber)}
+.alert.danger{background:var(--red-bg);color:var(--red)}
+.alert.gold{background:var(--gold-bg);color:#7A5E00}
+.alert-icon{font-size:15px;flex-shrink:0;margin-top:1px}
+
+.divider{height:1px;background:var(--bone);margin:18px 0}
+
+/* Buttons */
+.btn-submit{
+  width:100%;padding:15px;
+  background:var(--ink);border:none;
+  border-radius:var(--r-md);
+  font-family:var(--f-body);font-size:15px;font-weight:600;
+  color:var(--white);cursor:pointer;
+  transition:all .15s;
+  display:flex;align-items:center;justify-content:center;gap:8px;
+}
+.btn-submit:active{transform:scale(.98);background:var(--ink2)}
+.btn-submit.gold-btn{background:var(--gold);color:var(--ink)}
+.btn-submit.gold-btn:active{background:var(--gold2)}
+.btn-submit.red-btn{background:var(--red)}
+.btn-wa{
+  width:100%;padding:15px;
+  background:#128C7E;border:none;
+  border-radius:var(--r-md);
+  font-family:var(--f-body);font-size:15px;font-weight:600;
+  color:var(--white);cursor:pointer;
+  transition:all .15s;margin-top:9px;
+  display:flex;align-items:center;justify-content:center;gap:8px;
+}
+.btn-wa:active{background:#075E54}
+.btn-secondary{
+  width:100%;padding:13px;
+  background:transparent;border:1.5px solid var(--bone);
+  border-radius:var(--r-md);font-family:var(--f-body);
+  font-size:14px;color:var(--ink3);cursor:pointer;margin-top:9px;
+  transition:all .15s;
+}
+.btn-secondary:active{background:var(--bone)}
+
+/* 2-col input layout */
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+
+/* Number inputs dans 2-col */
+.num-label{font-size:11px;color:var(--ink3);margin-bottom:4px;font-weight:500}
+
+/* Success */
+.success-wrap{display:flex;flex-direction:column;align-items:center;text-align:center;padding:36px 16px}
+.success-icon{width:76px;height:76px;background:var(--gold-bg);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:38px;margin-bottom:18px}
+.success-title{font-family:var(--f-display);font-size:22px;color:var(--ink);margin-bottom:4px}
+.success-sub{font-size:14px;color:var(--teal2);margin-bottom:6px}
+.success-time{font-family:var(--f-mono);font-size:11px;color:var(--ink3);margin-bottom:28px}
+.msg-preview{width:100%;background:var(--white);border:1.5px solid var(--bone);border-radius:var(--r-md);padding:15px;text-align:left;margin-bottom:18px}
+.msg-label{font-size:10px;font-weight:600;color:var(--ink3);text-transform:uppercase;letter-spacing:.6px;margin-bottom:8px}
+.msg-text{font-size:12px;color:var(--ink2);line-height:1.7;font-family:var(--f-mono);white-space:pre-wrap;word-break:break-word}
+
+/* History */
+.hist-item{background:var(--white);border:1px solid var(--bone);border-radius:var(--r-md);padding:13px;margin-bottom:8px;cursor:pointer;transition:all .15s}
+.hist-item:active{background:var(--gold-bg);border-color:var(--gold)}
+.hist-top{display:flex;align-items:center;gap:8px;margin-bottom:5px}
+.hist-badge{font-size:9px;font-weight:600;letter-spacing:.4px;padding:3px 7px;border-radius:4px;text-transform:uppercase}
+.hist-date{font-family:var(--f-mono);font-size:10px;color:var(--ink3);margin-left:auto}
+.hist-summary{font-size:12px;color:var(--ink2);line-height:1.4}
+.empty-state{text-align:center;padding:48px 20px;color:var(--sand)}
+.empty-icon{font-size:44px;margin-bottom:10px}
+
+/* Badge colors */
+.b-cloture{background:#EDE9FE;color:#4C1D95}
+.b-recettes{background:#D1FAE5;color:#065F46}
+.b-rh{background:#DBEAFE;color:#1E3A5F}
+.b-incident{background:var(--red-bg);color:var(--red)}
+.b-fournisseur{background:var(--amber-bg);color:var(--amber)}
+.b-controle{background:var(--teal-bg);color:var(--teal)}
+.b-table{background:var(--gold-bg);color:#7A5E00}
+
+/* Inline pair */
+.inline-pair{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+</style>
+</head>
+<body>
+
+<!-- ══════════════════════════════════════════════════════ -->
+<!-- SCREEN: HOME -->
+<!-- ══════════════════════════════════════════════════════ -->
+<div id="screen-home" class="screen active">
+  <div class="app-header">
+    <div class="logo-mark">PM</div>
+    <div class="header-text">
+      <div class="header-title">Café Palma de Mallorca</div>
+      <div class="header-sub" id="header-sub">213 Bd Anfa, Casablanca</div>
+    </div>
+    <span class="badge-live" id="live-time">--:--</span>
+  </div>
+  <div class="content">
+
+    <div class="home-hero">
+      <div class="hero-eyebrow">Direction Générale</div>
+      <div class="hero-name" id="greeting-name">Bonjour,<br>Sélectionner un profil</div>
+      <div class="hero-date" id="hero-date">—</div>
+    </div>
+
+    <!-- KPI strip -->
+    <div class="kpi-strip" id="kpi-strip">
+      <div class="kpi-card">
+        <div class="kpi-val" id="kpi-nb-saisies">0</div>
+        <div class="kpi-lbl">Rapports<br>du jour</div>
+      </div>
+      <div class="kpi-card" id="kpi-ca-card">
+        <div class="kpi-val" id="kpi-ca">—</div>
+        <div class="kpi-lbl">CA TTC<br>estimé</div>
+      </div>
+      <div class="kpi-card" id="kpi-alert-card">
+        <div class="kpi-val" id="kpi-alerts">0</div>
+        <div class="kpi-lbl">Alertes<br>ouvertes</div>
+      </div>
+    </div>
+
+    <!-- User selection -->
+    <div class="sec-title">Qui êtes-vous ?</div>
+    <div class="user-select-grid" id="user-grid"></div>
+
+    <!-- Formulaires Direction -->
+    <div class="sec-title">Rapports Direction</div>
+    <div class="form-grid">
+
+      <div class="form-card full gold" onclick="openForm('cloture')">
+        <span class="card-icon">📊</span>
+        <div>
+          <div class="card-title">Clôture journalière</div>
+          <div class="card-sub">CA · Couverts · Résultat</div>
+        </div>
+      </div>
+
+      <div class="form-card" onclick="openForm('recettes')">
+        <span class="card-icon">☕</span>
+        <div class="card-title">Z de Caisse</div>
+        <div class="card-sub">Recettes & TVA</div>
+      </div>
+
+      <div class="form-card" onclick="openForm('rh')">
+        <span class="card-icon">👥</span>
+        <div class="card-title">Présences RH</div>
+        <div class="card-sub">Pointage équipe</div>
+      </div>
+
+      <div class="form-card" onclick="openForm('fournisseur')">
+        <span class="card-icon">🚚</span>
+        <div class="card-title">Réception</div>
+        <div class="card-sub">Livraisons & stocks</div>
+      </div>
+
+      <div class="form-card" onclick="openForm('controle')">
+        <span class="card-icon">🔍</span>
+        <div class="card-title">Contrôle qualité</div>
+        <div class="card-sub">Inspection service</div>
+      </div>
+
+      <div class="form-card urgent" onclick="openForm('incident')">
+        <span class="card-icon">🚨</span>
+        <div class="card-title">Incident urgent</div>
+        <div class="card-sub">Signalement immédiat</div>
+      </div>
+
+    </div>
+
+    <button class="btn-secondary" onclick="showScreen('screen-history')">
+      📂 Historique des rapports
+    </button>
+
+  </div>
+</div>
+
+
+<!-- ══════════════════════════════════════════════════════ -->
+<!-- SCREEN: CLÔTURE JOURNALIÈRE -->
+<!-- ══════════════════════════════════════════════════════ -->
+<div id="screen-cloture" class="screen">
+  <div class="app-header">
+    <button class="back-btn" onclick="showScreen('screen-home')">←</button>
+    <div class="header-text">
+      <div class="header-title">Clôture journalière</div>
+      <div class="header-sub">Rapport DG du soir</div>
+    </div>
+  </div>
+  <div class="content">
+    <div class="progress-dots" id="prog-cloture">
+      <div class="pdot done"></div><div class="pdot"></div>
+      <div class="pdot"></div><div class="pdot"></div><div class="pdot"></div>
+    </div>
+    <div class="form-header">
+      <div class="form-display-title">Clôture du jour</div>
+      <div class="form-sub">Résumé complet de la journée</div>
+    </div>
+
+    <!-- 1. CA & Couverts -->
+    <div class="field-group">
+      <div class="field-label"><span class="lnum">1</span> Chiffre d'affaires & Couverts</div>
+      <div class="two-col" style="margin-bottom:10px">
+        <div>
+          <div class="num-label">CA TTC Caisse (DHS)</div>
+          <input type="number" class="field-input field-mono" id="cl-ca-ttc" placeholder="0.00" step="10" min="0">
+        </div>
+        <div>
+          <div class="num-label">Nb couverts servis</div>
+          <input type="number" class="field-input field-mono" id="cl-couverts" placeholder="0" step="1" min="0">
+        </div>
+      </div>
+      <div class="two-col">
+        <div>
+          <div class="num-label">Ticket moyen (auto)</div>
+          <input type="text" class="field-input field-mono" id="cl-ticket" placeholder="—" readonly style="background:var(--mist)">
+        </div>
+        <div>
+          <div class="num-label">% Taux remplissage</div>
+          <input type="text" class="field-input field-mono" id="cl-tauxrep" placeholder="0 %" readonly style="background:var(--mist)">
+        </div>
+      </div>
+    </div>
+
+    <!-- 2. Ventilation par pôle -->
+    <div class="field-group">
+      <div class="field-label"><span class="lnum">2</span> Ventilation par pôle (TTC)</div>
+      <div class="two-col" style="margin-bottom:10px">
+        <div>
+          <div class="num-label">☕ Coffee & Boissons</div>
+          <input type="number" class="field-input field-mono" id="cl-coffee" placeholder="0" step="10" min="0" oninput="updateTotaux()">
+        </div>
+        <div>
+          <div class="num-label">🍽 Brunch & Food</div>
+          <input type="number" class="field-input field-mono" id="cl-food" placeholder="0" step="10" min="0" oninput="updateTotaux()">
+        </div>
+      </div>
+      <div class="two-col">
+        <div>
+          <div class="num-label">🥐 Snacks & Pâtisserie</div>
+          <input type="number" class="field-input field-mono" id="cl-snacks" placeholder="0" step="10" min="0" oninput="updateTotaux()">
+        </div>
+        <div>
+          <div class="num-label">🛍 Boutique</div>
+          <input type="number" class="field-input field-mono" id="cl-boutique" placeholder="0" step="10" min="0" oninput="updateTotaux()">
+        </div>
+      </div>
+    </div>
+
+    <!-- 3. Mode de règlement -->
+    <div class="field-group">
+      <div class="field-label"><span class="lnum">3</span> Répartition règlement</div>
+      <div class="two-col" style="margin-bottom:10px">
+        <div>
+          <div class="num-label">Espèces (DHS)</div>
+          <input type="number" class="field-input field-mono" id="cl-especes" placeholder="0" step="10" min="0">
+        </div>
+        <div>
+          <div class="num-label">Carte bancaire (DHS)</div>
+          <input type="number" class="field-input field-mono" id="cl-cb" placeholder="0" step="10" min="0">
+        </div>
+      </div>
+      <div class="two-col">
+        <div>
+          <div class="num-label">Virement / App</div>
+          <input type="number" class="field-input field-mono" id="cl-virement" placeholder="0" step="10" min="0">
+        </div>
+        <div>
+          <div class="num-label">Offerts / Remises</div>
+          <input type="number" class="field-input field-mono" id="cl-offerts" placeholder="0" step="10" min="0">
+        </div>
+      </div>
+    </div>
+
+    <!-- 4. Service -->
+    <div class="field-group">
+      <div class="field-label"><span class="lnum">4</span> Qualité service du jour</div>
+      <div class="pills" id="service-qual">
+        <div class="pill" onclick="selPill(this,'service-qual','sel-gold')">⭐⭐⭐ Excellent</div>
+        <div class="pill" onclick="selPill(this,'service-qual','sel')">⭐⭐ Bon</div>
+        <div class="pill" onclick="selPill(this,'service-qual','sel-amber')">⭐ Moyen</div>
+        <div class="pill" onclick="selPill(this,'service-qual','sel-red')">À améliorer</div>
+      </div>
+    </div>
+
+    <!-- 5. Incidents du jour -->
+    <div class="field-group">
+      <div class="field-label"><span class="lnum">5</span> Incidents / réclamations</div>
+      <div class="pills" id="incidents-jour" style="margin-bottom:10px">
+        <div class="pill" onclick="selPill(this,'incidents-jour','sel');toggleField('inc-jour-detail',false)">Aucun</div>
+        <div class="pill" onclick="selPill(this,'incidents-jour','sel-red');toggleField('inc-jour-detail',true)">Oui — préciser</div>
+      </div>
+      <div id="inc-jour-detail" style="display:none">
+        <textarea class="field-input field-textarea" id="cl-incidents" placeholder="Décrire : nature, client concerné, action prise..."></textarea>
+      </div>
+    </div>
+
+    <!-- 6. Décisions/Actions -->
+    <div class="field-group">
+      <div class="field-label"><span class="lnum">6</span> Décisions / Actions demain</div>
+      <textarea class="field-input field-textarea" id="cl-actions" placeholder="Priorités de demain, instructions équipe, achats urgents..."></textarea>
+    </div>
+
+    <!-- Résumé auto -->
+    <div class="alert gold" id="cl-resume" style="display:none">
+      <span class="alert-icon">📊</span>
+      <span id="cl-resume-text"></span>
+    </div>
+
+    <div class="submit-area" style="margin-top:8px">
+      <button class="btn-submit gold-btn" onclick="submitForm('cloture')">
+        <span>📊</span> Valider la clôture
+      </button>
+    </div>
+  </div>
+</div>
+
+
+<!-- ══════════════════════════════════════════════════════ -->
+<!-- SCREEN: Z DE CAISSE / RECETTES -->
+<!-- ══════════════════════════════════════════════════════ -->
+<div id="screen-recettes" class="screen">
+  <div class="app-header">
+    <button class="back-btn" onclick="showScreen('screen-home')">←</button>
+    <div class="header-text">
+      <div class="header-title">Z de Caisse</div>
+      <div class="header-sub">Arrêté recettes & TVA</div>
+    </div>
+  </div>
+  <div class="content">
+    <div class="alert info">
+      <span class="alert-icon">ℹ</span>
+      <span>TVA 10% sur restauration & café (Art. 99 CGI Maroc). Remplir après fermeture caisse.</span>
+    </div>
+
+    <div class="field-group">
+      <div class="field-label">Date & Service</div>
+      <div class="inline-pair">
+        <input type="date" class="field-input" id="zc-date">
+        <select class="field-input field-select" id="zc-service">
+          <option value="">Service...</option>
+          <option>Matin (07h–12h)</option>
+          <option>Midi (12h–16h)</option>
+          <option>Soir (16h–22h)</option>
+          <option>Journée complète</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="field-group">
+      <div class="field-label">Recettes TTC (DHS)</div>
+      <input type="number" class="field-input field-mono" id="zc-ttc" placeholder="Total TTC encaissé" step="10" min="0" oninput="calcTVA()">
+    </div>
+
+    <div class="two-col" style="margin-bottom:18px">
+      <div class="field-group" style="margin-bottom:0">
+        <div class="field-label">CA HT (auto)</div>
+        <input type="text" class="field-input field-mono" id="zc-ht" readonly style="background:var(--mist)" placeholder="—">
+      </div>
+      <div class="field-group" style="margin-bottom:0">
+        <div class="field-label">TVA 10% (auto)</div>
+        <input type="text" class="field-input field-mono" id="zc-tva" readonly style="background:var(--mist)" placeholder="—">
+      </div>
+    </div>
+
+    <div class="field-group">
+      <div class="field-label">Fond de caisse début (DHS)</div>
+      <input type="number" class="field-input field-mono" id="zc-fond-debut" placeholder="ex: 500" step="50" min="0">
+    </div>
+    <div class="field-group">
+      <div class="field-label">Fond de caisse fin (DHS)</div>
+      <input type="number" class="field-input field-mono" id="zc-fond-fin" placeholder="ex: 500" step="50" min="0">
+    </div>
+
+    <div class="field-group">
+      <div class="field-label">Nb tickets / additions</div>
+      <input type="number" class="field-input field-mono" id="zc-nb-tickets" placeholder="0" step="1" min="0">
+    </div>
+
+    <div class="field-group">
+      <div class="field-label">Observations caisse</div>
+      <textarea class="field-input field-textarea" id="zc-notes" placeholder="Écart de caisse, chèque, bon, anomalie..."></textarea>
+    </div>
+
+    <div class="submit-area">
+      <button class="btn-submit" onclick="submitForm('recettes')">
+        <span>✓</span> Valider Z de Caisse
+      </button>
+    </div>
+  </div>
+</div>
+
+
+<!-- ══════════════════════════════════════════════════════ -->
+<!-- SCREEN: PRÉSENCES RH -->
+<!-- ══════════════════════════════════════════════════════ -->
+<div id="screen-rh" class="screen">
+  <div class="app-header">
+    <button class="back-btn" onclick="showScreen('screen-home')">←</button>
+    <div class="header-text">
+      <div class="header-title">Présences & RH</div>
+      <div class="header-sub">Pointage quotidien</div>
+    </div>
+  </div>
+  <div class="content">
+
+    <div class="field-group">
+      <div class="field-label">Date</div>
+      <input type="date" class="field-input" id="rh-date">
+    </div>
+    <div class="field-group">
+      <div class="field-label">Service</div>
+      <div class="pills" id="rh-service">
+        <div class="pill" onclick="selPill(this,'rh-service','sel')">Matin</div>
+        <div class="pill" onclick="selPill(this,'rh-service','sel')">Après-midi</div>
+        <div class="pill" onclick="selPill(this,'rh-service','sel')">Soir</div>
+        <div class="pill" onclick="selPill(this,'rh-service','sel')">Journée</div>
+      </div>
+    </div>
+
+    <div class="field-group">
+      <div class="field-label">Présents — Salle & Accueil</div>
+      <div id="rh-salle-list"></div>
+    </div>
+    <div class="field-group">
+      <div class="field-label">Présents — Cuisine & Bar</div>
+      <div id="rh-cuisine-list"></div>
+    </div>
+    <div class="field-group">
+      <div class="field-label">Présents — Direction & Admin</div>
+      <div id="rh-direction-list"></div>
+    </div>
+
+    <div class="field-group">
+      <div class="field-label">Notes absences / retards</div>
+      <textarea class="field-input field-textarea" id="rh-notes" placeholder="Absences justifiées, retards, remplacements, heures sup..."></textarea>
+    </div>
+
+    <div class="submit-area">
+      <button class="btn-submit" onclick="submitForm('rh')">
+        <span>✓</span> Valider présences
+      </button>
+    </div>
+  </div>
+</div>
+
+
+<!-- ══════════════════════════════════════════════════════ -->
+<!-- SCREEN: RÉCEPTION FOURNISSEUR -->
+<!-- ══════════════════════════════════════════════════════ -->
+<div id="screen-fournisseur" class="screen">
+  <div class="app-header">
+    <button class="back-btn" onclick="showScreen('screen-home')">←</button>
+    <div class="header-text">
+      <div class="header-title">Réception fournisseur</div>
+      <div class="header-sub">Contrôle livraison</div>
+    </div>
+  </div>
+  <div class="content">
+
+    <div class="field-group">
+      <div class="field-label">Fournisseur</div>
+      <input type="text" class="field-input" id="fv-nom" placeholder="Nom du fournisseur...">
+    </div>
+    <div class="field-group">
+      <div class="field-label">Catégorie livraison</div>
+      <div class="pills" id="fv-cat" style="flex-wrap:wrap">
+        <div class="pill" onclick="selPill(this,'fv-cat','sel')">☕ Café / Matières</div>
+        <div class="pill" onclick="selPill(this,'fv-cat','sel')">🥖 Boulangerie</div>
+        <div class="pill" onclick="selPill(this,'fv-cat','sel')">🥩 Frais / Traiteur</div>
+        <div class="pill" onclick="selPill(this,'fv-cat','sel')">🛍 Boutique</div>
+        <div class="pill" onclick="selPill(this,'fv-cat','sel')">🧴 Entretien</div>
+        <div class="pill" onclick="selPill(this,'fv-cat','sel')">Autre</div>
+      </div>
+    </div>
+
+    <div class="two-col" style="margin-bottom:18px">
+      <div class="field-group" style="margin-bottom:0">
+        <div class="field-label">Montant facture (DHS)</div>
+        <input type="number" class="field-input field-mono" id="fv-montant" placeholder="0.00" step="10" min="0">
+      </div>
+      <div class="field-group" style="margin-bottom:0">
+        <div class="field-label">N° facture / BL</div>
+        <input type="text" class="field-input field-mono" id="fv-num" placeholder="ex: BL-2027-001">
+      </div>
+    </div>
+
+    <div class="field-group">
+      <div class="field-label">Conformité livraison</div>
+      <div class="check-item" onclick="toggleChk(this)"><div class="check-box"></div><div><div class="check-fr">Quantités conformes au bon de commande</div></div></div>
+      <div class="check-item" onclick="toggleChk(this)"><div class="check-box"></div><div><div class="check-fr">Qualité / fraîcheur satisfaisante</div></div></div>
+      <div class="check-item" onclick="toggleChk(this)"><div class="check-box"></div><div><div class="check-fr">Températures respectées (chaîne du froid)</div></div></div>
+      <div class="check-item" onclick="toggleChk(this)"><div class="check-box"></div><div><div class="check-fr">DLC / DLUO vérifiées — OK</div></div></div>
+      <div class="check-item" onclick="toggleChk(this)"><div class="check-box"></div><div><div class="check-fr">Facture / BL reçu et signé</div></div></div>
+    </div>
+
+    <div class="field-group">
+      <div class="field-label">Réserves / Anomalies</div>
+      <div class="pills" id="fv-anom" style="margin-bottom:10px">
+        <div class="pill" onclick="selPill(this,'fv-anom','sel');toggleField('fv-anom-detail',false)">Aucune réserve</div>
+        <div class="pill" onclick="selPill(this,'fv-anom','sel-red');toggleField('fv-anom-detail',true)">Anomalie constatée</div>
+      </div>
+      <div id="fv-anom-detail" style="display:none">
+        <textarea class="field-input field-textarea" id="fv-anomalie" placeholder="Décrire l'anomalie (quantité, qualité, prix)..."></textarea>
+      </div>
+    </div>
+
+    <div class="field-group">
+      <div class="field-label">Mode de paiement</div>
+      <div class="pills" id="fv-paiement">
+        <div class="pill" onclick="selPill(this,'fv-paiement','sel')">Espèces</div>
+        <div class="pill" onclick="selPill(this,'fv-paiement','sel')">Chèque</div>
+        <div class="pill" onclick="selPill(this,'fv-paiement','sel')">Virement</div>
+        <div class="pill" onclick="selPill(this,'fv-paiement','sel')">À 30 jours</div>
+        <div class="pill" onclick="selPill(this,'fv-paiement','sel')">Non réglé</div>
+      </div>
+    </div>
+
+    <div class="submit-area">
+      <button class="btn-submit" onclick="submitForm('fournisseur')">
+        <span>✓</span> Valider réception
+      </button>
+    </div>
+  </div>
+</div>
+
+
+<!-- ══════════════════════════════════════════════════════ -->
+<!-- SCREEN: CONTRÔLE QUALITÉ -->
+<!-- ══════════════════════════════════════════════════════ -->
+<div id="screen-controle" class="screen">
+  <div class="app-header">
+    <button class="back-btn" onclick="showScreen('screen-home')">←</button>
+    <div class="header-text">
+      <div class="header-title">Contrôle qualité</div>
+      <div class="header-sub">Inspection service & hygiène</div>
+    </div>
+  </div>
+  <div class="content">
+
+    <div class="field-group">
+      <div class="field-label">Moment du contrôle</div>
+      <div class="pills" id="ctrl-moment">
+        <div class="pill" onclick="selPill(this,'ctrl-moment','sel')">Ouverture</div>
+        <div class="pill" onclick="selPill(this,'ctrl-moment','sel')">Service</div>
+        <div class="pill" onclick="selPill(this,'ctrl-moment','sel')">Fermeture</div>
+        <div class="pill" onclick="selPill(this,'ctrl-moment','sel')">Inopinée</div>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <div class="field-group">
+      <div class="field-label">🧹 Propreté & Hygiène — Salle</div>
+      <div class="check-item" onclick="toggleChk(this)"><div class="check-box"></div><div><div class="check-fr">Tables et chaises propres — mise en place correcte</div></div></div>
+      <div class="check-item" onclick="toggleChk(this)"><div class="check-box"></div><div><div class="check-fr">Sols propres, pas de déchets visibles</div></div></div>
+      <div class="check-item" onclick="toggleChk(this)"><div class="check-box"></div><div><div class="check-fr">Toilettes — propreté satisfaisante + produits</div></div></div>
+      <div class="check-item" onclick="toggleChk(this)"><div class="check-box"></div><div><div class="check-fr">Vaisselle — aucun chip / fissure visible</div></div></div>
+      <div class="check-item" onclick="toggleChk(this)"><div class="check-box"></div><div><div class="check-fr">Uniforme équipe salle — conforme & propre</div></div></div>
+    </div>
+
+    <div class="field-group">
+      <div class="field-label">☕ Bar & Machines café</div>
+      <div class="check-item" onclick="toggleChk(this)"><div class="check-box"></div><div><div class="check-fr">Machine expresso — entartrée, propre, prête</div></div></div>
+      <div class="check-item" onclick="toggleChk(this)"><div class="check-box"></div><div><div class="check-fr">Grains café — niveau OK, fraîcheur vérifiée</div></div></div>
+      <div class="check-item" onclick="toggleChk(this)"><div class="check-box"></div><div><div class="check-fr">Vitrine pâtisserie — produits frais, étiquetés</div></div></div>
+      <div class="check-item" onclick="toggleChk(this)"><div class="check-box"></div><div><div class="check-fr">Réfrigérateur bar — température ≤ 4°C</div></div></div>
+    </div>
+
+    <div class="field-group">
+      <div class="field-label">🍳 Cuisine</div>
+      <div class="check-item" onclick="toggleChk(this)"><div class="check-box"></div><div><div class="check-fr">Température froid — vérifiée et conforme</div></div></div>
+      <div class="check-item" onclick="toggleChk(this)"><div class="check-box"></div><div><div class="check-fr">Denrées stockées correctement (rotation FIFO)</div></div></div>
+      <div class="check-item" onclick="toggleChk(this)"><div class="check-box"></div><div><div class="check-fr">Plan de travail propre — HACCP respecté</div></div></div>
+      <div class="check-item" onclick="toggleChk(this)"><div class="check-box"></div><div><div class="check-fr">Tenues cuisine conformes (tablier, charlotte)</div></div></div>
+    </div>
+
+    <div class="field-group">
+      <div class="field-label">Note globale qualité</div>
+      <div class="pills" id="ctrl-note">
+        <div class="pill" onclick="selPill(this,'ctrl-note','sel-gold')">A — Excellent</div>
+        <div class="pill" onclick="selPill(this,'ctrl-note','sel')">B — Bon</div>
+        <div class="pill" onclick="selPill(this,'ctrl-note','sel-amber')">C — À améliorer</div>
+        <div class="pill" onclick="selPill(this,'ctrl-note','sel-red')">D — Non conforme</div>
+      </div>
+    </div>
+
+    <div class="field-group">
+      <div class="field-label">Observations & actions correctives</div>
+      <textarea class="field-input field-textarea" id="ctrl-obs" placeholder="Points à corriger, responsable, délai..."></textarea>
+    </div>
+
+    <div class="submit-area">
+      <button class="btn-submit" onclick="submitForm('controle')">
+        <span>✓</span> Valider contrôle
+      </button>
+    </div>
+  </div>
+</div>
+
+
+<!-- ══════════════════════════════════════════════════════ -->
+<!-- SCREEN: INCIDENT URGENT -->
+<!-- ══════════════════════════════════════════════════════ -->
+<div id="screen-incident" class="screen">
+  <div class="app-header">
+    <button class="back-btn" onclick="showScreen('screen-home')">←</button>
+    <div class="header-text">
+      <div class="header-title">Incident urgent</div>
+      <div class="header-sub">Signalement immédiat</div>
+    </div>
+  </div>
+  <div class="content">
+    <div class="alert danger">
+      <span class="alert-icon">🚨</span>
+      <span>Formulaire urgences uniquement. Le message sera envoyé directement sur WhatsApp Direction.</span>
+    </div>
+
+    <div class="field-group">
+      <div class="field-label">Type d'incident</div>
+      <div class="pills" id="inc-type" style="flex-wrap:wrap;gap:8px">
+        <div class="pill" onclick="selPill(this,'inc-type','sel-red')">🔥 Incendie / Fumée</div>
+        <div class="pill" onclick="selPill(this,'inc-type','sel-red')">💧 Fuite / Dégât eau</div>
+        <div class="pill" onclick="selPill(this,'inc-type','sel-red')">⚡ Panne électrique</div>
+        <div class="pill" onclick="selPill(this,'inc-type','sel-red')">🤕 Accident / Blessure</div>
+        <div class="pill" onclick="selPill(this,'inc-type','sel-red')">🥴 Client agressif</div>
+        <div class="pill" onclick="selPill(this,'inc-type','sel-red')">🤢 Intoxication suspectée</div>
+        <div class="pill" onclick="selPill(this,'inc-type','sel-red')">🔧 Panne équipement critique</div>
+        <div class="pill" onclick="selPill(this,'inc-type','sel-red')">Autre urgence</div>
+      </div>
+    </div>
+
+    <div class="field-group">
+      <div class="field-label">Lieu précis</div>
+      <input type="text" class="field-input" id="inc-lieu" placeholder="Salle, cuisine, bar, terrasse, toilettes...">
+    </div>
+
+    <div class="field-group">
+      <div class="field-label">Description de l'incident</div>
+      <textarea class="field-input field-textarea" id="inc-desc" placeholder="Décris exactement ce qui se passe..."></textarea>
+    </div>
+
+    <div class="field-group">
+      <div class="field-label">Action déjà entreprise</div>
+      <input type="text" class="field-input" id="inc-action" placeholder="Zone fermée, évacuation, premiers secours...">
+    </div>
+
+    <div class="field-group">
+      <div class="field-label">Secours nécessaires ?</div>
+      <div class="pills" id="inc-secours">
+        <div class="pill" onclick="selPill(this,'inc-secours','sel')">Situation maîtrisée</div>
+        <div class="pill" onclick="selPill(this,'inc-secours','sel-amber')">En cours de gestion</div>
+        <div class="pill" onclick="selPill(this,'inc-secours','sel-red')">🚑 Secours requis</div>
+      </div>
+    </div>
+
+    <div class="submit-area">
+      <button class="btn-submit red-btn" onclick="submitForm('incident')">
+        <span>🚨</span> Signaler l'incident
+      </button>
+    </div>
+  </div>
+</div>
+
+
+<!-- ══════════════════════════════════════════════════════ -->
+<!-- SCREEN: SUCCESS -->
+<!-- ══════════════════════════════════════════════════════ -->
+<div id="screen-success" class="screen">
+  <div class="app-header">
+    <div class="logo-mark">✓</div>
+    <div class="header-text">
+      <div class="header-title">Rapport enregistré</div>
+      <div class="header-sub">Prêt à envoyer</div>
+    </div>
+  </div>
+  <div class="content">
+    <div class="success-wrap">
+      <div class="success-icon">✅</div>
+      <div class="success-title">Rapport validé</div>
+      <div class="success-sub" id="success-sub">Rapport Direction</div>
+      <div class="success-time" id="success-time"></div>
+      <div class="msg-preview">
+        <div class="msg-label">Message WhatsApp — Direction</div>
+        <div class="msg-text" id="msg-text"></div>
+      </div>
+      <button class="btn-wa" id="btn-wa" onclick="sendWA()">
+        📱 Envoyer sur WhatsApp Direction
+      </button>
+      <button class="btn-secondary" onclick="showScreen('screen-home')">
+        ← Retour à l'accueil
+      </button>
+    </div>
+  </div>
+</div>
+
+
+<!-- ══════════════════════════════════════════════════════ -->
+<!-- SCREEN: HISTORY -->
+<!-- ══════════════════════════════════════════════════════ -->
+<div id="screen-history" class="screen">
+  <div class="app-header">
+    <button class="back-btn" onclick="showScreen('screen-home')">←</button>
+    <div class="header-text">
+      <div class="header-title">Historique</div>
+      <div class="header-sub">30 derniers rapports</div>
+    </div>
+  </div>
+  <div class="content" id="history-content">
+    <div class="empty-state">
+      <div class="empty-icon">📂</div>
+      <p style="font-size:14px;color:var(--ink3)">Aucun rapport encore.<br>Remplis ton premier formulaire !</p>
+    </div>
+  </div>
+</div>
+
+
+<script>
+// ── CONFIG ──────────────────────────────────────────────────────────────────
+const USERS = [
+  {id:'dg',   name:'Directeur Général', role:'Direction',   color:'#1A1A2E', init:'DG'},
+  {id:'dop',  name:'Dir. Opérations',   role:'Ops & Floor', color:'#1A4A4A', init:'DO'},
+  {id:'chef', name:'Chef de Rang',       role:'Salle',       color:'#7A5E00', init:'CR'},
+  {id:'adm',  name:'Administration',    role:'Compta & RH', color:'#185FA5', init:'AD'},
+];
+
+const STAFF_SALLE     = ['Responsable salle','Serveur(se) 1','Serveur(se) 2','Hôte / Hôtesse','Runner'];
+const STAFF_CUISINE   = ['Chef de cuisine','Pâtissier(e)','Barista 1','Barista 2','Plongeur'];
+const STAFF_DIRECTION = ['Directeur Général','Dir. Opérations','Comptable / Admin','Responsable boutique'];
+
+const WA_NUM = ''; // Mettre le numéro WhatsApp ici : 212XXXXXXXXX
+
+// ── ÉTAT ─────────────────────────────────────────────────────────────────────
+let currentUser = null;
+let pendingMsg  = '';
+let history     = [];
+let alertCount  = 0;
+
+// ── INIT ─────────────────────────────────────────────────────────────────────
+function init() {
+  updateClock();
+  setInterval(updateClock, 30000);
+  const now = new Date();
+  const opts = {weekday:'long', day:'numeric', month:'long', year:'numeric'};
+  document.getElementById('hero-date').textContent = now.toLocaleDateString('fr-FR', opts);
+  document.getElementById('rh-date').value   = now.toISOString().split('T')[0];
+  document.getElementById('zc-date').value   = now.toISOString().split('T')[0];
+
+  buildUserGrid();
+  buildStaffLists();
+  loadHistory();
+  updateKPI();
+}
+
+function updateClock() {
+  const t = new Date().toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'});
+  document.getElementById('live-time').textContent = t;
+}
+
+function buildUserGrid() {
+  const g = document.getElementById('user-grid');
+  g.innerHTML = USERS.map(u => `
+    <div class="user-card" onclick="selectUser('${u.id}')" id="uc-${u.id}">
+      <div class="u-avatar" style="background:${u.color}">${u.init}</div>
+      <div class="u-name">${u.name}</div>
+      <div class="u-role">${u.role}</div>
+    </div>`).join('');
+  const saved = localStorage.getItem('palma_user');
+  if (saved) selectUser(saved, false);
+}
+
+function selectUser(id, save=true) {
+  currentUser = USERS.find(u => u.id === id);
+  document.querySelectorAll('.user-card').forEach(c => c.classList.remove('active-user'));
+  const el = document.getElementById('uc-'+id);
+  if (el) el.classList.add('active-user');
+  if (currentUser) {
+    document.getElementById('greeting-name').innerHTML =
+      `Bonjour,<br>${currentUser.name}`;
+  }
+  if (save) localStorage.setItem('palma_user', id);
+}
+
+function buildStaffLists() {
+  const build = (containerId, list) => {
+    const el = document.getElementById(containerId);
+    if (!el) return;
+    el.innerHTML = list.map(name => `
+      <div class="check-item" onclick="toggleChk(this)">
+        <div class="check-box"></div>
+        <div><div class="check-fr">${name}</div></div>
+      </div>`).join('');
+  };
+  build('rh-salle-list', STAFF_SALLE);
+  build('rh-cuisine-list', STAFF_CUISINE);
+  build('rh-direction-list', STAFF_DIRECTION);
+}
+
+// ── NAVIGATION ────────────────────────────────────────────────────────────────
+function showScreen(id) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  window.scrollTo(0,0);
+  if (id === 'screen-history') renderHistory();
+}
+
+function openForm(type) {
+  if (!currentUser && type !== 'incident') {
+    alert('Veuillez sélectionner votre profil d\'abord.');
+    return;
+  }
+  showScreen('screen-' + type);
+}
+
+// ── UI HELPERS ────────────────────────────────────────────────────────────────
+function selPill(el, groupId, cls) {
+  document.querySelectorAll(`#${groupId} .pill`).forEach(p =>
+    p.classList.remove('sel','sel-gold','sel-red','sel-amber')
+  );
+  el.classList.add(cls);
+}
+
+function toggleChk(el) {
+  el.classList.toggle('checked');
+  el.querySelector('.check-box').textContent = el.classList.contains('checked') ? '✓' : '';
+}
+
+function toggleField(id, show) {
+  document.getElementById(id).style.display = show ? 'block' : 'none';
+}
+
+function getChecked(containerId) {
+  const items = [];
+  document.querySelectorAll(`#${containerId} .check-item.checked .check-fr`).forEach(el =>
+    items.push(el.textContent.trim())
+  );
+  return items.length ? items.join(', ') : 'Aucun coché';
+}
+
+function getPill(groupId) {
+  const sel = document.querySelector(`#${groupId} .pill.sel,#${groupId} .pill.sel-gold,#${groupId} .pill.sel-red,#${groupId} .pill.sel-amber`);
+  return sel ? sel.textContent.trim() : '—';
+}
+
+function val(id) { return (document.getElementById(id)||{}).value || '—'; }
+
+function nowStr() {
+  return new Date().toLocaleString('fr-FR',{day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit'});
+}
+
+// ── AUTO-CALCULS ──────────────────────────────────────────────────────────────
+function updateTotaux() {
+  const coffee  = +document.getElementById('cl-coffee').value  || 0;
+  const food    = +document.getElementById('cl-food').value    || 0;
+  const snacks  = +document.getElementById('cl-snacks').value  || 0;
+  const boutique= +document.getElementById('cl-boutique').value|| 0;
+  const total   = coffee + food + snacks + boutique;
+
+  if (total > 0) {
+    document.getElementById('cl-ca-ttc').value = total;
+    const couverts = +document.getElementById('cl-couverts').value || 0;
+    if (couverts > 0) {
+      document.getElementById('cl-ticket').value = (total / couverts).toFixed(0) + ' DHS';
+      document.getElementById('cl-tauxrep').value = Math.min(100, Math.round((couverts/100)*100)) + ' %';
+    }
+    // Résumé auto
+    const ht = (total/1.1).toFixed(0);
+    const tva = (total - ht).toFixed(0);
+    document.getElementById('cl-resume').style.display = 'flex';
+    document.getElementById('cl-resume-text').innerHTML =
+      `CA TTC : <strong>${total.toLocaleString('fr-FR')} DHS</strong> · HT : ${parseInt(ht).toLocaleString('fr-FR')} DHS · TVA 10% : ${parseInt(tva).toLocaleString('fr-FR')} DHS`;
+  }
+  // KPI update
+  document.getElementById('kpi-ca').textContent = total > 0 ? (total/1000).toFixed(1)+'k' : '—';
+}
+
+function calcTVA() {
+  const ttc = +document.getElementById('zc-ttc').value || 0;
+  if (ttc > 0) {
+    const ht = ttc / 1.10;
+    const tva = ttc - ht;
+    document.getElementById('zc-ht').value  = ht.toFixed(2) + ' DHS';
+    document.getElementById('zc-tva').value = tva.toFixed(2) + ' DHS';
+  } else {
+    document.getElementById('zc-ht').value  = '';
+    document.getElementById('zc-tva').value = '';
+  }
+}
+
+// ── BUILD WHATSAPP MESSAGE ─────────────────────────────────────────────────────
+function buildMsg(type, data) {
+  const icons = {cloture:'📊',recettes:'💵',rh:'👥',fournisseur:'🚚',controle:'🔍',incident:'🚨'};
+  const titles = {
+    cloture:    'CLÔTURE JOURNALIÈRE',
+    recettes:   'Z DE CAISSE',
+    rh:         'PRÉSENCES RH',
+    fournisseur:'RÉCEPTION FOURNISSEUR',
+    controle:   'CONTRÔLE QUALITÉ',
+    incident:   'INCIDENT URGENT ⚠️',
+  };
+  const user = currentUser ? currentUser.name : 'Direction';
+  let m = `${icons[type]} *CAFÉ PALMA DE MALLORCA — ${titles[type]}*\n`;
+  m += `📅 ${nowStr()} · 👤 ${user}\n`;
+  m += `${'─'.repeat(30)}\n`;
+  for (const [k,v] of Object.entries(data)) {
+    if (v && v !== '—' && v !== '') m += `*${k}*: ${v}\n`;
+  }
+  m += `${'─'.repeat(30)}\n`;
+  m += `_213 Bd Anfa, Casablanca — Palma de Mallorca_`;
+  return m;
+}
+
+// ── SUBMIT ─────────────────────────────────────────────────────────────────────
+function submitForm(type) {
+  let data = {};
+  let summary = '';
+  let subTitle = '';
+
+  if (type === 'cloture') {
+    const ttc = val('cl-ca-ttc');
+    const cov = val('cl-couverts');
+    const ht  = ttc !== '—' ? (parseFloat(ttc)/1.10).toFixed(0) : '—';
+    data = {
+      'CA TTC':          ttc !== '—' ? ttc+' DHS' : '—',
+      'CA HT':           ht !== '—' ? ht+' DHS' : '—',
+      'TVA 10%':         ht !== '—' ? (parseFloat(ttc)-parseFloat(ht)).toFixed(0)+' DHS' : '—',
+      'Couverts':        cov,
+      'Ticket moyen':    val('cl-ticket'),
+      'Coffee & Boissons': val('cl-coffee') !== '—' ? val('cl-coffee')+' DHS' : '—',
+      'Brunch & Food':   val('cl-food') !== '—' ? val('cl-food')+' DHS' : '—',
+      'Snacks':          val('cl-snacks') !== '—' ? val('cl-snacks')+' DHS' : '—',
+      'Boutique':        val('cl-boutique') !== '—' ? val('cl-boutique')+' DHS' : '—',
+      'Espèces':         val('cl-especes') !== '—' ? val('cl-especes')+' DHS' : '—',
+      'Carte':           val('cl-cb') !== '—' ? val('cl-cb')+' DHS' : '—',
+      'Qualité service': getPill('service-qual'),
+      'Incidents':       val('cl-incidents') !== '—' ? val('cl-incidents') : getPill('incidents-jour'),
+      'Actions demain':  val('cl-actions'),
+    };
+    summary = `CA ${ttc !== '—' ? ttc+' DHS' : '?'} · ${cov} couverts · ${getPill('service-qual')}`;
+    subTitle = 'Clôture journalière';
+    alertCount = (getPill('service-qual').includes('améliorer') || getPill('service-qual').includes('Moyen')) ? alertCount+1 : alertCount;
+  }
+  else if (type === 'recettes') {
+    const ttc = val('zc-ttc');
+    data = {
+      'Date':           val('zc-date'),
+      'Service':        getPill('') || val('zc-service'),
+      'CA TTC':         ttc !== '—' ? ttc+' DHS' : '—',
+      'CA HT':          val('zc-ht'),
+      'TVA collectée':  val('zc-tva'),
+      'Fond début':     val('zc-fond-debut') !== '—' ? val('zc-fond-debut')+' DHS' : '—',
+      'Fond fin':       val('zc-fond-fin') !== '—' ? val('zc-fond-fin')+' DHS' : '—',
+      'Nb tickets':     val('zc-nb-tickets'),
+      'Observations':   val('zc-notes'),
+    };
+    summary = `CA TTC ${ttc !== '—' ? ttc+' DHS' : '?'} · ${val('zc-nb-tickets')} tickets`;
+    subTitle = 'Z de Caisse';
+  }
+  else if (type === 'rh') {
+    const salle   = getChecked('rh-salle-list');
+    const cuisine = getChecked('rh-cuisine-list');
+    const dir     = getChecked('rh-direction-list');
+    data = {
+      'Date':    val('rh-date'),
+      'Service': getPill('rh-service'),
+      'Salle':   salle,
+      'Cuisine': cuisine,
+      'Direction': dir,
+      'Notes':   val('rh-notes'),
+    };
+    summary = `${getPill('rh-service')} — Salle: ${salle.split(',').length} · Cuisine: ${cuisine.split(',').length}`;
+    subTitle = 'Présences RH';
+  }
+  else if (type === 'fournisseur') {
+    data = {
+      'Fournisseur':  val('fv-nom'),
+      'Catégorie':    getPill('fv-cat'),
+      'Montant':      val('fv-montant') !== '—' ? val('fv-montant')+' DHS' : '—',
+      'N° facture':   val('fv-num'),
+      'Conformité':   getChecked('fournisseur'),
+      'Anomalie':     val('fv-anomalie') !== '—' ? val('fv-anomalie') : getPill('fv-anom'),
+      'Paiement':     getPill('fv-paiement'),
+    };
+    summary = `${val('fv-nom')} — ${getPill('fv-cat')} — ${val('fv-montant')} DHS`;
+    subTitle = 'Réception fournisseur';
+  }
+  else if (type === 'controle') {
+    data = {
+      'Moment':        getPill('ctrl-moment'),
+      'Salle / Hygièn': getChecked('controle'),
+      'Note globale':  getPill('ctrl-note'),
+      'Observations':  val('ctrl-obs'),
+    };
+    summary = `${getPill('ctrl-moment')} — Note: ${getPill('ctrl-note')}`;
+    subTitle = 'Contrôle qualité';
+    if (getPill('ctrl-note').startsWith('D')) alertCount++;
+  }
+  else if (type === 'incident') {
+    data = {
+      'Type':          getPill('inc-type'),
+      'Lieu':          val('inc-lieu'),
+      'Description':   val('inc-desc'),
+      'Action faite':  val('inc-action'),
+      'Secours':       getPill('inc-secours'),
+    };
+    summary = `${getPill('inc-type')} — ${val('inc-lieu')}`;
+    subTitle = '🚨 INCIDENT URGENT';
+    alertCount++;
+  }
+
+  const msg = buildMsg(type, data);
+  pendingMsg = msg;
+
+  // Sauvegarder dans l'historique
+  const entry = {type, summary, subTitle, timestamp: nowStr(), user: currentUser?.name || '—', message: msg, ts: Date.now()};
+  history.unshift(entry);
+  if (history.length > 30) history.pop();
+  saveHistory();
+
+  // Mettre à jour KPI
+  const todaySaisies = history.filter(e => {
+    const today = new Date().toLocaleDateString('fr-FR');
+    return e.timestamp.startsWith(today.split('/').reverse().join('/').split('/').map((v,i)=>i<2?v.padStart(2,'0'):v).join('/')) ||
+           e.ts > Date.now() - 86400000;
+  }).length;
+  document.getElementById('kpi-nb-saisies').textContent = todaySaisies;
+  document.getElementById('kpi-alerts').textContent = alertCount;
+  if (alertCount > 0) {
+    document.getElementById('kpi-alert-card').classList.add('alert');
+  }
+
+  // Afficher success
+  document.getElementById('msg-text').textContent = msg;
+  document.getElementById('success-time').textContent = nowStr();
+  document.getElementById('success-sub').textContent = subTitle;
+  showScreen('screen-success');
+}
+
+function sendWA() {
+  const encoded = encodeURIComponent(pendingMsg);
+  const url = WA_NUM
+    ? `https://wa.me/${WA_NUM}?text=${encoded}`
+    : `https://wa.me/?text=${encoded}`;
+  window.open(url, '_blank');
+}
+
+// ── HISTORY ──────────────────────────────────────────────────────────────────
+const BADGE_CLASS = {
+  cloture:'b-cloture', recettes:'b-recettes', rh:'b-rh',
+  fournisseur:'b-fournisseur', controle:'b-controle', incident:'b-incident'
+};
+const TYPE_LABEL = {
+  cloture:'Clôture', recettes:'Z Caisse', rh:'RH',
+  fournisseur:'Fournisseur', controle:'Contrôle', incident:'INCIDENT'
+};
+
+function renderHistory() {
+  const c = document.getElementById('history-content');
+  if (!history.length) {
+    c.innerHTML = `<div class="empty-state"><div class="empty-icon">📂</div><p style="font-size:14px;color:var(--ink3)">Aucun rapport.<br>Remplis ton premier formulaire !</p></div>`;
+    return;
+  }
+  c.innerHTML = history.map((e,i) => `
+    <div class="hist-item" onclick="showHistMsg(${i})">
+      <div class="hist-top">
+        <span class="hist-badge ${BADGE_CLASS[e.type]||'b-controle'}">${TYPE_LABEL[e.type]||e.type}</span>
+        <span class="hist-date">${e.timestamp}</span>
+      </div>
+      <div class="hist-summary">👤 ${e.user} — ${e.summary}</div>
+    </div>`).join('');
+}
+
+function showHistMsg(i) {
+  const e = history[i];
+  pendingMsg = e.message;
+  document.getElementById('msg-text').textContent = e.message;
+  document.getElementById('success-time').textContent = e.timestamp;
+  document.getElementById('success-sub').textContent = e.subTitle || '';
+  showScreen('screen-success');
+}
+
+function updateKPI() {
+  const saved = localStorage.getItem('palma_history');
+  if (saved) {
+    try { history = JSON.parse(saved); } catch(e){}
+    document.getElementById('kpi-nb-saisies').textContent = history.filter(e => e.ts > Date.now()-86400000).length;
+  }
+}
+
+function saveHistory() {
+  try { localStorage.setItem('palma_history', JSON.stringify(history)); } catch(e){}
+}
+function loadHistory() {
+  try {
+    const h = localStorage.getItem('palma_history');
+    if (h) history = JSON.parse(h);
+  } catch(e){ history=[]; }
+}
+
+init();
+
+// PWA install
+let deferredPrompt;
+window.addEventListener('beforeinstallprompt', e => {
+  e.preventDefault(); deferredPrompt = e;
+  document.getElementById('pwa-banner').style.display = 'flex';
+});
+function installPWA() {
+  if (deferredPrompt) {
+    deferredPrompt.prompt();
+    deferredPrompt.userChoice.then(() => {
+      deferredPrompt = null;
+      document.getElementById('pwa-banner').style.display = 'none';
+    });
+  }
+}
+</script>
+
+<!-- PWA Install Banner -->
+<div id="pwa-banner" style="display:none;position:sticky;bottom:0;left:0;right:0;background:#1A1A2E;color:#fff;padding:11px 16px;font-family:'DM Sans',sans-serif;font-size:13px;z-index:100;align-items:center;justify-content:space-between;gap:10px;border-top:1px solid rgba(255,255,255,.1)">
+  <span>📱 Ajouter sur l'écran d'accueil</span>
+  <button onclick="installPWA()" style="background:var(--gold,#C8A84B);border:none;color:#1A1A2E;padding:7px 14px;border-radius:8px;font-size:12px;font-weight:600;cursor:pointer">Installer</button>
+  <button onclick="document.getElementById('pwa-banner').style.display='none'" style="background:transparent;border:none;color:rgba(255,255,255,.5);font-size:18px;cursor:pointer;padding:0 4px">×</button>
+</div>
+
+</body>
+</html>
